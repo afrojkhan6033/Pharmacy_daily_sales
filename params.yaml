@@ -13,10 +13,28 @@ cleaning:
   stuck_end_date: "2026-03-17"
 
 model:
-  name: RandomForestRegressor
-  n_estimators: 100
-  max_depth: 10
+  cv_folds: 5
   random_state: 42
+  candidates:
+    - type: Ridge
+      params:
+        alpha: 1.0
+    - type: RandomForestRegressor
+      params:
+        n_estimators: 100
+        max_depth: 10
+        random_state: 42
+    - type: RandomForestRegressor
+      params:
+        n_estimators: 200
+        max_depth: 15
+        random_state: 42
+    - type: GradientBoostingRegressor
+      params:
+        n_estimators: 150
+        max_depth: 3
+        learning_rate: 0.05
+        random_state: 42
 
 mlflow:
   tracking_uri: sqlite:///mlflow.db
