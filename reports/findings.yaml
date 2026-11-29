@@ -1,17 +1,26 @@
+<<<<<<< Updated upstream
 # MP015 findings
 group_id: "G023"
 problem_id: "MP015"
 
+=======
+group_id: G023
+problem_id: MP015
+>>>>>>> Stashed changes
 data_issues:
   leaking_column:
     present: false
     column: null
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
   unit_mixup:
     present: false
     column: null
     group_value: null
     factor: null
+<<<<<<< Updated upstream
 
   sentinel_value:
     present: true
@@ -44,6 +53,33 @@ tracking:
   registered_model_name: "pharmacy_sales_model"
   champion_version: 2
 
+=======
+  sentinel_value:
+    present: true
+    column: discount_pct
+    value: 9999
+    count: 62
+  duplicate_rows:
+    present: true
+    count: 48
+  stuck_sensor:
+    present: true
+    column: flu_cases_reported
+    start_date: '2026-03-04'
+    end_date: '2026-03-17'
+  target_typos:
+    present: false
+    count: null
+  spelling_variants:
+    present: true
+    column: shop_type
+    true_levels: 3
+tracking:
+  experiment_name: pharmacy_sales_v1
+  best_run_id: a480458f87ce465c9bd77afec249cd57
+  registered_model_name: pharmacy_sales_model
+  champion_version: 2
+>>>>>>> Stashed changes
 monitoring:
   psi:
     flu_cases_reported: 0.048
@@ -52,6 +88,7 @@ monitoring:
     discount_pct: 0.1067
     stock_lines: 3.4937
     distance_to_hospital_km: 0.02
+<<<<<<< Updated upstream
 
   most_drifted_feature: "stock_lines"
 
@@ -64,3 +101,14 @@ monitoring:
   mae_v1_on_check: 93.6271
   mae_v2_on_check: 60.2706
   decision: "promote"
+=======
+  most_drifted_feature: stock_lines
+  mae_by_group:
+    Old Town: 189.2737
+    New Town: 30.4543
+    Cantonment: 32.2904
+  worst_served_group: Old Town
+  mae_v1_on_check: 93.6271
+  mae_v2_on_check: 60.2706
+  decision: promote
+>>>>>>> Stashed changes
