@@ -1,62 +1,66 @@
-# MP015 findings --- fill in every value, keep every key.
-# The marking tool reads this file. Write null only where the comment says so.
-# Use the exact column names and group values from your data files.
-
-group_id: "G023"          # your group id, e.g. "G042"
+# MP015 findings
+group_id: "G023"
 problem_id: "MP015"
 
 data_issues:
-  # For each of the 7 kinds: present: true or false.
-  # If present is false, leave the other values as null.
   leaking_column:
     present: false
-    column: null           # the column that must not be used as a feature
+    column: null
+
   unit_mixup:
     present: false
-    column: null           # the column recorded in a different unit
-    group_value: null      # the value of locality whose rows are affected
-    factor: null           # wrong value = right value x factor
+    column: null
+    group_value: null
+    factor: null
+
   sentinel_value:
     present: true
     column: "discount_pct"
-    value: 9999            # the special number typed instead of a blank
-    count: 62              # how many rows have it
+    value: 9999
+    count: 62
+
   duplicate_rows:
     present: true
-    count: 48              # number of EXTRA copies (rows you would delete)
+    count: 48
+
   stuck_sensor:
     present: true
     column: "flu_cases_reported"
-    start_date: "2026-03-04" # first date with the stuck value, YYYY-MM-DD
-    end_date: "2026-03-17"   # last date with the stuck value, YYYY-MM-DD
+    start_date: "2026-03-04"
+    end_date: "2026-03-17"
+
   target_typos:
     present: false
-    count: null            # rows whose target was typed 10 times too big
+    count: null
+
   spelling_variants:
     present: true
     column: "shop_type"
-    true_levels: 3         # how many real categories there are after cleaning
+    true_levels: 3
 
 tracking:
   experiment_name: "pharmacy_sales_v1"
-  best_run_id: "a480458f87ce465c9bd77afec249cd57" # the MLflow run id of your v1 model
+  best_run_id: "a480458f87ce465c9bd77afec249cd57"
   registered_model_name: "pharmacy_sales_model"
-  champion_version: 1
+  champion_version: 2
 
 monitoring:
-  psi:                     # cleaned train.csv vs later.csv, 10 bins
-    flu_cases_reported: null
-    temp_c: null
-    nearby_clinics: null
-    discount_pct: null
-    stock_lines: null
-    distance_to_hospital_km: null
-  most_drifted_feature: null
-  mae_by_group:            # v1 on later.csv, per value of locality
-    'Old Town': null
-    'New Town': null
-    'Cantonment': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+  psi:
+    flu_cases_reported: 0.048
+    temp_c: 0.0485
+    nearby_clinics: 0.033
+    discount_pct: 0.1067
+    stock_lines: 3.4937
+    distance_to_hospital_km: 0.02
+
+  most_drifted_feature: "stock_lines"
+
+  mae_by_group:
+    "Old Town": 189.2737
+    "New Town": 30.4543
+    "Cantonment": 32.2904
+
+  worst_served_group: "Old Town"
+  mae_v1_on_check: 93.6271
+  mae_v2_on_check: 60.2706
+  decision: "promote"
